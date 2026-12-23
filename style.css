@@ -713,6 +713,10 @@ body::after {
     line-height: 1;
 }
 
+.btn span {
+    overflow-wrap: anywhere;
+}
+
 .btn:hover,
 .btn:active {
     transform: translateY(-3px);

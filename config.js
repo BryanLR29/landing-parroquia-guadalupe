@@ -41,8 +41,8 @@ window.EMAUS_CONFIG = {
     groupUrl: 'https://wa.me/529711279463?text=Hola%2C%20me%20interesa%20unirme%20al%20grupo%20J%C3%B3venes%20de%20Ema%C3%BAs',
 
     social: {
-        facebook: 'https://www.facebook.com/PastoralJuvenilNraSraGuadalupe',
-        facebookLabel: 'Facebook Oficial',
+        facebook: 'https://www.facebook.com/JovenesDeEmausNtraSraGuadalupe/',
+        facebookLabel: '@JovenesDeEmausNtraSraGuadalupe',
         instagram: 'https://www.instagram.com/gj_jovenes_de_emaus/',
         instagramLabel: '@gj_jovenes_de_emaus',
         instagramHandle: '@gj_jovenes_de_emaus',

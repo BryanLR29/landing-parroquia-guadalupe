@@ -52,6 +52,15 @@
             setLink('facebook-link', 'facebook-label', config.social.facebook, config.social.facebookLabel);
             setLink('instagram-link', 'instagram-label', config.social.instagram, config.social.instagramLabel);
 
+            const facebookLink = $('facebook-link');
+            if (facebookLink && config.social.facebookLabel) {
+                facebookLink.title = config.social.facebookLabel;
+                facebookLink.setAttribute(
+                    'aria-label',
+                    `Facebook de Jóvenes de Emaús (${config.social.facebookLabel})`
+                );
+            }
+
             const instagramLink = $('instagram-link');
             if (instagramLink && config.social.instagramHandle) {
                 instagramLink.title = config.social.instagramHandle;

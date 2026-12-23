@@ -141,7 +141,7 @@ window.EMAUS_CONFIG = {
     },
     groupUrl: 'https://wa.me/...', // Enlace oficial del grupo (QR y Copiar enlace)
     social: {
-        facebook: 'https://www.facebook.com/PastoralJuvenilNraSraGuadalupe',
+        facebook: 'https://www.facebook.com/JovenesDeEmausNtraSraGuadalupe/',
         instagram: 'https://www.instagram.com/gj_jovenes_de_emaus/',
     },
     logo: {
@@ -154,7 +154,7 @@ window.EMAUS_CONFIG = {
 - **Cambiar el enlace de invitación:** actualiza únicamente `groupUrl`; el QR y el botón Copiar enlace se regeneran automáticamente.
 - **Cambiar o agregar el logo:** reemplaza `assets/logo-emaus.jpeg` y actualiza `logo.src` si cambia el nombre o la extensión.
 - **Redes oficiales:**
-  - Facebook: [PastoralJuvenilNraSraGuadalupe](https://www.facebook.com/PastoralJuvenilNraSraGuadalupe)
+  - Facebook: [@JovenesDeEmausNtraSraGuadalupe](https://www.facebook.com/JovenesDeEmausNtraSraGuadalupe/)
   - Instagram: [@gj_jovenes_de_emaus](https://www.instagram.com/gj_jovenes_de_emaus/)
 
 ---

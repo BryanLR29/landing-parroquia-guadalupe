@@ -500,7 +500,9 @@ body::after {
 
 .qr-frame {
     position: relative;
-    display: inline-block;
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
     padding: 16px;
     border-radius: 20px;
     background: var(--parchment);
@@ -510,6 +512,9 @@ body::after {
         0 0 28px rgba(212, 162, 76, 0.2);
     transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease, border-color 0.35s ease;
     line-height: 0;
+    cursor: pointer;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .qr-frame:hover,

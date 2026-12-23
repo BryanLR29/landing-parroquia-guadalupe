@@ -4,48 +4,185 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Comunidad Juvenil - Bienvenida</title>
+    <title>Jóvenes de Emaús | SOMOS EMAÚS — Parroquia de Nuestra Señora de Guadalupe</title>
+    <meta name="description"
+        content="Jóvenes de Emaús: grupo juvenil de la Parroquia de Nuestra Señora de Guadalupe. SOMOS EMAÚS. Nuestro corazón arde. Fe, Amistad y Camino.">
+    <meta name="theme-color" content="#171310">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Jóvenes de Emaús | SOMOS EMAÚS">
+    <meta property="og:description"
+        content="Nuestro corazón arde. Fe • Amistad • Camino. Grupo Juvenil de la Parroquia de Nuestra Señora de Guadalupe.">
+    <meta property="og:image" content="assets/logo-emaus.jpeg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:alt" content="Logo Jóvenes de Emaús">
+    <meta property="og:locale" content="es_MX">
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/jpeg" href="assets/logo-emaus.jpeg">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <div class="bg-animation"></div>
+    <canvas id="ember-canvas" aria-hidden="true"></canvas>
 
     <div class="card">
         <div class="header">
-            <div class="avatar-glow">
-                <span>⛪</span>
+            <p class="badge">
+                <span id="config-identity">SOMOS EMAÚS</span>
+                <span class="badge-sep" aria-hidden="true">•</span>
+                <span id="config-parish">Parroquia de Nuestra Señora de Guadalupe</span>
+            </p>
+
+            <div class="logo-frame">
+                <img id="logo-image" src="assets/logo-emaus.jpeg" alt="Logo Jóvenes de Emaús" class="logo-img"
+                    width="116" height="116"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="logo-fallback" aria-hidden="true">
+                    <i class="fa-solid fa-church"></i>
+                </div>
             </div>
-            <h1>¡Ya eres parte! ✨</h1>
-            <p>Conéctate a nuestras comunidades oficiales y entérate de todos los eventos.</p>
+
+            <h1 id="group-name">Jóvenes de Emaús</h1>
+
+            <p class="motto">
+                <span class="motto-text" id="motto-text">Nuestro corazón arde.</span>
+                <span class="motto-ref" id="motto-ref">Lc 24, 32</span>
+            </p>
+
+            <p class="lead" id="group-intro">Grupo Juvenil oficial de la parroquia. Caminamos juntos al caer la tarde,
+                con el corazón encendido y la esperanza puesta en Jesús.</p>
         </div>
+
+        <ul class="pillars" id="pillars-list" aria-label="Pilares de la comunidad">
+            <li class="pillar">
+                <span class="pillar-icon"><i class="fa-solid fa-cross"></i></span>
+                <span class="pillar-name">Fe</span>
+                <span class="pillar-tagline">Caminar con Él</span>
+            </li>
+            <li class="pillar">
+                <span class="pillar-icon"><i class="fa-solid fa-handshake"></i></span>
+                <span class="pillar-name">Amistad</span>
+                <span class="pillar-tagline">Caminar juntos</span>
+            </li>
+            <li class="pillar">
+                <span class="pillar-icon"><i class="fa-solid fa-route"></i></span>
+                <span class="pillar-name">Camino</span>
+                <span class="pillar-tagline">Hacia Emaús</span>
+            </li>
+        </ul>
+
+        <section class="emaus-accordion">
+            <button type="button" class="accordion-toggle" id="emaus-toggle" aria-expanded="false"
+                aria-controls="emaus-panel">
+                <span class="accordion-label">
+                    <i class="fa-solid fa-fire-flame-curved" aria-hidden="true"></i>
+                    <span id="emaus-title">¿Qué es Emaús?</span> ✨
+                </span>
+                <i class="fa-solid fa-chevron-down accordion-icon" aria-hidden="true"></i>
+            </button>
+            <div class="accordion-panel" id="emaus-panel" role="region" aria-labelledby="emaus-toggle">
+                <div class="accordion-inner">
+                    <blockquote class="emaus-quote">
+                        <p id="emaus-quote">¿No estaba ardiendo nuestro corazón dentro de nosotros cuando nos hablaba en
+                            el camino?</p>
+                        <cite id="emaus-reference">Lucas 24, 32</cite>
+                    </blockquote>
+                    <p class="emaus-description" id="emaus-description">Emaús es el camino de los discípulos que, al
+                        caer la tarde, descubren a Jesús resucitado al partir el pan. En Jóvenes de Emaús vivimos esa
+                        experiencia: oración, amistad, servicio y convivencias que avivan la fe y nos impulsan a volver
+                        a Jerusalén para compartir la alegría del encuentro.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="qr-container" aria-labelledby="qr-title">
+            <h2 class="section-title" id="qr-title">Escanea y únete</h2>
+            <p class="qr-sub">Apunta la cámara de tu celular al código para escribirnos por WhatsApp</p>
+
+            <a id="qr-link" class="qr-frame"
+                href="https://wa.me/529711279463?text=Hola%2C%20me%20interesa%20unirme%20al%20grupo%20J%C3%B3venes%20de%20Ema%C3%BAs"
+                target="_blank" rel="noopener noreferrer"
+                aria-label="Abrir enlace de invitación de Jóvenes de Emaús">
+                <span class="qr-decor qr-decor--star-left" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 1 L14.4 9.6 L23 12 L14.4 14.4 L12 23 L9.6 14.4 L1 12 L9.6 9.6 Z"
+                            fill="currentColor"></path>
+                    </svg>
+                </span>
+                <span class="qr-decor qr-decor--star-right" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 1 L14.4 9.6 L23 12 L14.4 14.4 L12 23 L9.6 14.4 L1 12 L9.6 9.6 Z"
+                            fill="currentColor"></path>
+                    </svg>
+                </span>
+                <span class="qr-decor qr-decor--olive" aria-hidden="true">
+                    <svg viewBox="0 0 32 18">
+                        <path d="M2 15 C10 13 20 9 30 3" fill="none" stroke="currentColor" stroke-width="1.2"
+                            stroke-linecap="round"></path>
+                        <ellipse cx="8" cy="11.5" rx="4" ry="1.6" transform="rotate(-25 8 11.5)"
+                            fill="currentColor"></ellipse>
+                        <ellipse cx="13" cy="7" rx="4" ry="1.6" transform="rotate(35 13 7)"
+                            fill="currentColor"></ellipse>
+                        <ellipse cx="18.5" cy="9" rx="4" ry="1.6" transform="rotate(-25 18.5 9)"
+                            fill="currentColor"></ellipse>
+                        <ellipse cx="24" cy="4.5" rx="3.6" ry="1.5" transform="rotate(35 24 4.5)"
+                            fill="currentColor"></ellipse>
+                    </svg>
+                </span>
+                <span class="qr-decor qr-decor--footprints" aria-hidden="true">
+                    <svg viewBox="0 0 26 18">
+                        <g fill="currentColor">
+                            <ellipse cx="6" cy="12" rx="2.2" ry="3.7" transform="rotate(-20 6 12)"></ellipse>
+                            <ellipse cx="15" cy="7.5" rx="2" ry="3.3" transform="rotate(-20 15 7.5)"></ellipse>
+                            <ellipse cx="23" cy="4" rx="1.7" ry="2.8" transform="rotate(-20 23 4)"></ellipse>
+                        </g>
+                    </svg>
+                </span>
+                <div id="qr-code" class="qr-code" role="img"
+                    aria-label="Código QR oficial de Jóvenes de Emaús"></div>
+            </a>
+
+            <div class="qr-actions">
+                <button type="button" class="btn-ghost" id="qr-copy">
+                    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                    <span id="qr-copy-label">Copiar enlace</span>
+                </button>
+                <button type="button" class="btn-ghost" id="qr-download">
+                    <i class="fa-solid fa-download" aria-hidden="true"></i>
+                    <span>Descargar QR</span>
+                </button>
+            </div>
+            <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+        </section>
 
         <div class="social-container">
-            <a href="https://www.facebook.com/PastoralJuvenilNraSraGuadalupe" target="_blank" rel="noopener noreferrer"
-                class="btn btn-facebook">
-                <i class="fa-brands fa-facebook"></i>
-                <span>Facebook Oficial</span>
+            <p class="social-title">Síguenos en redes</p>
+
+            <a id="facebook-link" href="https://www.facebook.com/PastoralJuvenilNraSraGuadalupe" target="_blank"
+                rel="noopener noreferrer" class="btn btn-facebook">
+                <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+                <span id="facebook-label">Facebook Oficial</span>
             </a>
 
-            <a href="https://www.instagram.com/parroquialntrasradeguadalupe?igsh=MWpicmppNW10MGgwMw==" target="_blank"
-                class="btn btn-instagram">
-                <i class="fa-brands fa-instagram"></i>
-                <span>Instagram Oficial</span>
-            </a>
-
-
-        </div>
-
-        <div class="qr-container">
-            <h2>Contacto Oficial de WhatsApp📲</h2>
-            <p class="qr-sub">Escanea o dale clic para enviar un mensaje directo</p>
-
-            <a href="https://wa.me/9711279463?text=%C2%A1Hola%21%20Vi%20la%20publicacion%20y%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20para%20unirme%20al%20grupo%20juvenil%20%E2%9C%A8"
-                target="_blank" class="qr-link">
-                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://wa.me/9711279463?text=%C2%A1Hola%21%20Vi%20la%20pancarta%20y%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20para%20unirme%20al%20grupo%20juvenil%20%E2%9C%A8"
-                    alt="QR WhatsApp" class="qr-code">
+            <a id="instagram-link"
+                href="https://www.instagram.com/parroquialntrasradeguadalupe?igsh=MWpicmppNW10MGgwMw==" target="_blank"
+                rel="noopener noreferrer" class="btn btn-instagram">
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                <span id="instagram-label">Instagram Oficial</span>
             </a>
         </div>
 
@@ -54,8 +191,8 @@
         </footer>
     </div>
 
-    <div id="cross-rain"></div>
-
+    <script src="config.js"></script>
+    <script src="https://unpkg.com/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
     <script src="script.js"></script>
 </body>
 

@@ -1,99 +1,140 @@
 :root {
-    /* Colores Neón Vivos y Modernos */
-    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #2e1065 100%);
-    --neon-cyan: #06b6d4;
-    --neon-purple: #a855f7;
-    --card-bg: rgba(15, 23, 42, 0.55);
-    --card-border: rgba(255, 255, 255, 0.12);
-    --text-main: #ffffff;
-    --text-muted: #cbd5e1;
-    
-    /* Colores Oficiales de Redes */
+    /* Armonía Arena & Fuego de Emaús — inspirada en la playera oficial */
+    --arena: #E8D7BE;
+    --parchment: #F5EDE0;
+    --earth-900: #171310;
+    --earth-800: #241D18;
+    --wine: #8B1E1E;
+    --terracotta: #B83227;
+    --gold: #D4A24C;
+    --gold-light: #F2C97D;
+
+    /* Superficies glassmorphic */
+    --card-bg: rgba(36, 29, 24, 0.58);
+    --card-border: rgba(232, 215, 190, 0.18);
+    --surface-soft: rgba(232, 215, 190, 0.07);
+    --surface-border: rgba(232, 215, 190, 0.16);
+
+    --bg-gradient:
+        radial-gradient(circle at 12% 8%, rgba(184, 50, 39, 0.32), transparent 44%),
+        radial-gradient(circle at 88% 92%, rgba(212, 162, 76, 0.22), transparent 46%),
+        linear-gradient(155deg, #241D18 0%, #171310 55%, #1c1411 100%);
+
+    --text-main: var(--parchment);
+    --text-muted: rgba(232, 215, 190, 0.78);
+
+    /* Colores oficiales de redes */
     --fb-color: #1877f2;
     --ig-color: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-    --wa-color: #25d366; /* Verde oficial de WhatsApp */
+
+    /* Tipografías editoriales */
+    --font-display: 'Cinzel', 'Times New Roman', serif;
+    --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+html {
+    background: var(--earth-900);
+    scroll-behavior: smooth;
 }
 
 body {
+    font-family: var(--font-sans);
     background: var(--bg-gradient);
-    background-size: 400% 400%;
     color: var(--text-main);
     min-height: 100vh;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     padding: 20px;
     overflow-x: hidden;
     position: relative;
-    /* Animación fluida para que el fondo se mueva solo y no sea seco */
-    animation: moverFondo 15s ease infinite;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
 }
 
-@keyframes moverFondo {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-}
-
-/* 🪐 Orbes de luz de fondo para dar profundidad */
-body::before, body::after {
-    content: '';
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(80px);
-    z-index: -1;
-    opacity: 0.6;
-}
-body::before {
-    width: 300px;
-    height: 300px;
-    background: var(--neon-cyan);
-    top: 10%;
-    left: 10%;
-    animation: flotarOrbe1 8s ease-in-out infinite alternate;
-}
+/* 🌅 Resplandores ambientales de atardecer / brasas */
+body::before,
 body::after {
-    width: 250px;
-    height: 250px;
-    background: var(--neon-purple);
-    bottom: 10%;
-    right: 10%;
-    animation: flotarOrbe2 8s ease-in-out infinite alternate-reverse;
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(90px);
+    z-index: 0;
+    pointer-events: none;
 }
 
-@keyframes flotarOrbe1 { 0% { transform: translate(0, 0); } 100% { transform: translate(50px, 30px); } }
-@keyframes flotarOrbe2 { 0% { transform: translate(0, 0); } 100% { transform: translate(-40px, -40px); } }
+body::before {
+    width: 46vmax;
+    height: 46vmax;
+    background: radial-gradient(circle, rgba(184, 50, 39, 0.5), transparent 68%);
+    top: -16vmax;
+    left: -14vmax;
+    animation: flotarOrbe1 14s ease-in-out infinite alternate;
+}
 
-/* ⛪ Tarjeta Cristal con bordes Neón */
-.card {
-    background: var(--card-bg);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+body::after {
+    width: 40vmax;
+    height: 40vmax;
+    background: radial-gradient(circle, rgba(212, 162, 76, 0.38), transparent 68%);
+    bottom: -14vmax;
+    right: -12vmax;
+    animation: flotarOrbe2 16s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes flotarOrbe1 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(6vmax, 4vmax) scale(1.08); }
+}
+
+@keyframes flotarOrbe2 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-5vmax, -4vmax) scale(1.1); }
+}
+
+/* ✨ Canvas de brasas y destellos cálidos */
+#ember-canvas {
+    position: fixed;
+    inset: 0;
     width: 100%;
-    max-width: 420px; /* Tamaño máximo para Laptops */
-    padding: 40px 30px;
-    border-radius: 32px;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* 🪟 Tarjeta cristal cálida */
+.card {
+    position: relative;
+    z-index: 2;
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    width: 100%;
+    max-width: 460px;
+    margin: auto 0;
+    padding: 34px 26px 26px;
+    border-radius: 30px;
     border: 1px solid var(--card-border);
-    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 
-                0 0 30px rgba(6, 182, 212, 0.15);
+    box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.55),
+        0 0 34px rgba(212, 162, 76, 0.12),
+        inset 0 1px 0 rgba(245, 237, 224, 0.08);
     text-align: center;
     opacity: 0;
-    transform: scale(0.85) translateY(20px);
-    animation: cardEntrance 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards, levitar 4s ease-in-out infinite alternate;
-    animation-delay: 0s, 0.8s;
+    transform: scale(0.9) translateY(18px);
+    animation: cardEntrance 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
 
 @keyframes cardEntrance {
     0% {
         opacity: 0;
-        transform: scale(0.85) translateY(20px);
+        transform: scale(0.9) translateY(18px);
     }
     100% {
         opacity: 1;
@@ -101,239 +142,703 @@ body::after {
     }
 }
 
-@keyframes levitar {
-    0% { transform: translateY(0px); }
-    100% { transform: translateY(-10px); }
-}
-
-/* Icono con Brillo Intenso */
-.avatar-glow {
-    width: 90px;
-    height: 90px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 2px solid var(--neon-cyan);
-    border-radius: 50%;
-    margin: 0 auto 24px;
-    display: flex;
-    justify-content: center;
+/* Badge superior */
+.badge {
+    display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
-    font-size: 2.8rem;
-    box-shadow: 0 0 30px var(--neon-cyan);
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 14px;
+    margin-bottom: 22px;
+    border-radius: 999px;
+    background: rgba(232, 215, 190, 0.07);
+    border: 1px solid rgba(232, 215, 190, 0.2);
+    color: var(--arena);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    line-height: 1.5;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: inset 0 1px 0 rgba(245, 237, 224, 0.07);
 }
 
+.badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold-light);
+    box-shadow: 0 0 10px var(--gold);
+    flex-shrink: 0;
+}
+
+.badge-sep {
+    color: var(--gold);
+}
+
+/* Marco circular iluminado del logo */
+.logo-frame {
+    position: relative;
+    width: 116px;
+    height: 116px;
+    margin: 0 auto 20px;
+    padding: 3px;
+    border-radius: 50%;
+    background: conic-gradient(from 210deg, var(--gold), var(--gold-light), rgba(232, 215, 190, 0.3), var(--gold), var(--wine), var(--gold));
+    box-shadow:
+        0 0 30px rgba(212, 162, 76, 0.38),
+        0 0 60px rgba(184, 50, 39, 0.2);
+    animation: haloLogo 7s linear infinite;
+}
+
+@keyframes haloLogo {
+    to { filter: hue-rotate(8deg) brightness(1.05); }
+}
+
+.logo-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--earth-800);
+    object-fit: cover;
+    object-position: center;
+}
+
+.logo-fallback {
+    display: none;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--earth-800);
+    color: var(--gold-light);
+    font-size: 2.5rem;
+    text-shadow: 0 0 18px rgba(212, 162, 76, 0.5);
+}
+
+/* Encabezado editorial */
 .header h1 {
-    font-size: 2rem;
-    font-weight: 800;
-    margin-bottom: 12px;
-    background: linear-gradient(to right, #fff, var(--neon-cyan), var(--neon-purple));
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    margin-bottom: 10px;
+    background: linear-gradient(100deg, var(--parchment) 10%, var(--gold-light) 55%, var(--gold) 95%);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 34px rgba(212, 162, 76, 0.18);
 }
 
-.header p {
-    font-size: 1rem;
+.motto {
+    margin-bottom: 12px;
+    line-height: 1.25;
+}
+
+.motto-text {
+    display: block;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1.55rem;
+    color: var(--arena);
+}
+
+.motto-text::before { content: '“'; }
+.motto-text::after { content: '”'; }
+
+.motto-ref {
+    display: inline-block;
+    margin-top: 4px;
+    font-family: var(--font-sans);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.lead {
+    font-size: 0.86rem;
+    line-height: 1.72;
     color: var(--text-muted);
-    line-height: 1.6;
-    margin-bottom: 35px;
+    max-width: 36ch;
+    margin: 0 auto 24px;
 }
 
-/* Botones Reaccionarios */
+/* 🔥 Pilares: Fe • Amistad • Camino */
+.pillars {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.pillar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 12px 6px 11px;
+    border-radius: 18px;
+    background: linear-gradient(160deg, rgba(232, 215, 190, 0.12), rgba(232, 215, 190, 0.035));
+    border: 1px solid var(--surface-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: inset 0 1px 0 rgba(245, 237, 224, 0.06);
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.pillar:hover,
+.pillar:focus-within {
+    transform: translateY(-4px);
+    border-color: rgba(212, 162, 76, 0.58);
+    background: linear-gradient(160deg, rgba(232, 215, 190, 0.17), rgba(212, 162, 76, 0.06));
+    box-shadow:
+        0 12px 26px rgba(0, 0, 0, 0.34),
+        0 0 20px rgba(212, 162, 76, 0.18);
+}
+
+.pillar-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(212, 162, 76, 0.14);
+    border: 1px solid rgba(212, 162, 76, 0.32);
+    color: var(--gold-light);
+    font-size: 0.88rem;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.pillar:hover .pillar-icon {
+    background: rgba(212, 162, 76, 0.24);
+    transform: scale(1.08);
+}
+
+.pillar:nth-child(2) .pillar-icon {
+    background: rgba(184, 50, 39, 0.2);
+    border-color: rgba(184, 50, 39, 0.45);
+    color: #f3b0a0;
+}
+
+.pillar-name {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--parchment);
+}
+
+.pillar-tagline {
+    font-size: 0.6rem;
+    letter-spacing: 0.02em;
+    color: var(--text-muted);
+    line-height: 1.3;
+}
+
+/* 📖 Acordeón "¿Qué es Emaús?" */
+.emaus-accordion {
+    margin-bottom: 24px;
+    text-align: left;
+    border-radius: 18px;
+    border: 1px solid var(--surface-border);
+    background: rgba(23, 19, 16, 0.36);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    overflow: hidden;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.emaus-accordion.is-open {
+    border-color: rgba(212, 162, 76, 0.42);
+    box-shadow: 0 0 22px rgba(212, 162, 76, 0.1);
+}
+
+.accordion-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    background: transparent;
+    border: none;
+    color: var(--arena);
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: color 0.25s ease, background 0.25s ease;
+}
+
+.accordion-toggle:hover {
+    color: var(--parchment);
+    background: rgba(232, 215, 190, 0.04);
+}
+
+.accordion-toggle:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: -2px;
+}
+
+.accordion-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.accordion-label .fa-fire-flame-curved {
+    color: var(--terracotta);
+    font-size: 0.92rem;
+}
+
+.accordion-icon {
+    font-size: 0.72rem;
+    color: var(--gold);
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.emaus-accordion.is-open .accordion-icon {
+    transform: rotate(180deg);
+}
+
+.accordion-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.emaus-accordion.is-open .accordion-panel {
+    grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+    overflow: hidden;
+}
+
+.accordion-panel .accordion-inner > :first-child {
+    margin-top: 2px;
+}
+
+.accordion-inner {
+    padding: 0 16px;
+    transition: padding 0.38s ease;
+}
+
+.emaus-accordion.is-open .accordion-inner {
+    padding-bottom: 16px;
+}
+
+.emaus-quote {
+    border-left: 2px solid var(--gold);
+    padding-left: 12px;
+    margin-bottom: 12px;
+}
+
+.emaus-quote p {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.08rem;
+    line-height: 1.45;
+    color: var(--parchment);
+}
+
+.emaus-quote cite {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.emaus-description {
+    font-size: 0.8rem;
+    line-height: 1.68;
+    color: var(--text-muted);
+}
+
+/* 📲 QR dinámico protagonista */
+.qr-container {
+    border-top: 1px solid rgba(232, 215, 190, 0.13);
+    padding-top: 24px;
+    margin-bottom: 24px;
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--arena);
+    margin-bottom: 6px;
+}
+
+.qr-sub {
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    max-width: 32ch;
+    margin: 0 auto 18px;
+}
+
+.qr-frame {
+    position: relative;
+    display: inline-block;
+    padding: 16px;
+    border-radius: 20px;
+    background: var(--parchment);
+    border: 1px solid rgba(212, 162, 76, 0.45);
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.4),
+        0 0 28px rgba(212, 162, 76, 0.2);
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    line-height: 0;
+}
+
+.qr-frame:hover,
+.qr-frame:active,
+.qr-frame:focus-visible {
+    transform: scale(1.02);
+    border-color: rgba(212, 162, 76, 0.8);
+    box-shadow:
+        0 22px 44px rgba(0, 0, 0, 0.46),
+        0 0 42px rgba(242, 201, 125, 0.42);
+}
+
+.qr-frame:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 4px;
+}
+
+/* Detalles decorativos sutiles en las esquinas del marco */
+.qr-decor {
+    position: absolute;
+    z-index: 1;
+    color: var(--gold);
+    opacity: 0.55;
+    pointer-events: none;
+    line-height: 0;
+}
+
+.qr-decor svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.qr-decor--star-left {
+    top: 5px;
+    left: 6px;
+    width: 11px;
+    height: 11px;
+}
+
+.qr-decor--star-right {
+    top: 5px;
+    right: 6px;
+    width: 11px;
+    height: 11px;
+}
+
+.qr-decor--olive {
+    bottom: 4px;
+    left: 5px;
+    width: 24px;
+    height: 15px;
+    opacity: 0.5;
+}
+
+.qr-decor--footprints {
+    bottom: 4px;
+    right: 5px;
+    width: 22px;
+    height: 16px;
+    opacity: 0.55;
+}
+
+.qr-decor--footprints svg g {
+    transform-origin: center;
+}
+
+.qr-code {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 180px;
+    height: 180px;
+    border-radius: 12px;
+    background: var(--parchment);
+    overflow: hidden;
+    line-height: 0;
+}
+
+.qr-code canvas,
+.qr-code svg,
+.qr-code img {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 12px;
+}
+
+.qr-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border-radius: 999px;
+    background: rgba(232, 215, 190, 0.07);
+    border: 1px solid rgba(232, 215, 190, 0.2);
+    color: var(--arena);
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+}
+
+.btn-ghost i {
+    font-size: 0.82rem;
+    color: var(--gold-light);
+}
+
+.btn-ghost:hover,
+.btn-ghost:focus-visible {
+    transform: translateY(-2px);
+    background: rgba(212, 162, 76, 0.14);
+    border-color: rgba(212, 162, 76, 0.55);
+    color: var(--parchment);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), 0 0 16px rgba(212, 162, 76, 0.16);
+}
+
+.btn-ghost:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+.btn-ghost:disabled {
+    opacity: 0.5;
+    cursor: wait;
+    transform: none;
+}
+
+.copy-feedback {
+    min-height: 18px;
+    margin-top: 8px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--gold-light);
+    opacity: 0;
+    transform: translateY(-3px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.copy-feedback.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Redes sociales oficiales */
 .social-container {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    margin-bottom: 40px;
+    gap: 11px;
+}
+
+.social-title {
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(232, 215, 190, 0.6);
+    margin-bottom: 2px;
 }
 
 .btn {
     position: relative;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+    gap: 10px;
     width: 100%;
-    padding: 16px;
+    padding: 14px 16px;
     border-radius: 16px;
     text-decoration: none;
-    color: white;
-    font-weight: 700;
-    font-size: 1.1rem;
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    color: var(--parchment);
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
     overflow: hidden;
-    background: rgba(255, 255, 255, 0.05); /* Mantiene el fondo transparente estilo cristal */
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(232, 215, 190, 0.06);
+    border: 1px solid rgba(232, 215, 190, 0.16);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
 }
 
-/* Estilos de alineación generales para los iconos */
 .btn i {
-    font-size: 1.4rem;
-    margin-right: 12px; /* Espaciado perfecto entre icono y texto */
-    vertical-align: middle;
+    font-size: 1.18rem;
+    line-height: 1;
 }
 
-.btn:hover, .btn:active {
-    transform: translateY(-4px) scale(1.02);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-    background: rgba(255, 255, 255, 0.1);
+.btn:hover,
+.btn:active {
+    transform: translateY(-3px);
+    background: rgba(232, 215, 190, 0.1);
+    border-color: rgba(212, 162, 76, 0.5);
+    box-shadow:
+        0 12px 26px rgba(0, 0, 0, 0.34),
+        0 0 18px rgba(212, 162, 76, 0.2);
 }
 
-/* Colores específicos de los iconos dentro de cada botón */
-.btn-facebook i { 
-    color: var(--fb-color); 
-    text-shadow: 0 0 10px rgba(24, 119, 242, 0.5);
+.btn:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
 }
-.btn-instagram i { 
+
+.btn-facebook i {
+    color: var(--fb-color);
+    text-shadow: 0 0 10px rgba(24, 119, 242, 0.45);
+}
+
+.btn-instagram i {
     background: var(--ig-color);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
 }
-.btn-whatsapp i { 
-    color: var(--wa-color); /* Aquí se fuerza el verde oficial de WhatsApp */
-    text-shadow: 0 0 10px rgba(37, 211, 102, 0.5); /* Destello verde de fondo */
-}
 
-/* QR de WhatsApp */
-.qr-container {
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    padding-top: 30px;
-}
-
-.qr-container h2 {
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: #4ade80;
-    margin-bottom: 8px;
-}
-
-.qr-sub {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    margin-bottom: 24px;
-}
-
-.qr-link {
-    display: inline-block;
-    background: white;
-    padding: 16px;
-    border-radius: 24px;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-    transition: all 0.3s ease;
-}
-
-.qr-link:hover {
-    transform: scale(1.05);
-    box-shadow: 0 15px 30px rgba(74, 222, 128, 0.3);
-}
-
-.qr-code {
-    display: block;
-    width: 180px;
-    height: 180px;
-    object-fit: contain;
+/* Footer */
+.footer {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(232, 215, 190, 0.1);
+    text-align: center;
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+    color: rgba(232, 215, 190, 0.55);
 }
 
 /* ==========================================================================
-    ⚡ RESPONSIVE DESIGN (Aquí es donde la magia se renderiza según la pantalla)
+   📱 RESPONSIVE — mobile-first ajustado para pantallas pequeñas
    ========================================================================== */
 
-/* 📱 Para Pantallas Chicas / Celulares */
 @media (max-width: 480px) {
-    body { padding: 12px; }
+    body { padding: 14px 12px; }
+
     .card {
-        padding: 30px 20px;
-        border-radius: 24px;
+        padding: 28px 18px 22px;
+        border-radius: 26px;
     }
-    .header h1 { font-size: 1.7rem; }
-    .header p { font-size: 0.9rem; }
-    .btn { padding: 14px; font-size: 1rem; }
+
+    .badge {
+        font-size: 0.58rem;
+        padding: 7px 11px;
+        letter-spacing: 0.09em;
+        margin-bottom: 18px;
+    }
+
+    .logo-frame {
+        width: 96px;
+        height: 96px;
+        margin-bottom: 16px;
+    }
+
+    .logo-fallback { font-size: 2.1rem; }
+
+    .header h1 { font-size: 1.5rem; }
+    .motto-text { font-size: 1.32rem; }
+    .lead { font-size: 0.82rem; margin-bottom: 20px; }
+
+    .pillars { gap: 8px; }
+    .pillar { padding: 10px 4px; border-radius: 15px; }
+    .pillar-icon { width: 30px; height: 30px; font-size: 0.8rem; }
+    .pillar-name { font-size: 0.76rem; }
+    .pillar-tagline { font-size: 0.56rem; }
+
+    .accordion-toggle { font-size: 0.82rem; padding: 13px 14px; }
+    .emaus-quote p { font-size: 1rem; }
+    .emaus-description { font-size: 0.78rem; }
+
     .qr-code { width: 150px; height: 150px; }
+    .qr-frame { padding: 13px; border-radius: 20px; }
+    .qr-decor--star-left,
+    .qr-decor--star-right { width: 9px; height: 9px; top: 3px; }
+    .qr-decor--star-left { left: 4px; }
+    .qr-decor--star-right { right: 4px; }
+    .qr-decor--olive { width: 19px; height: 12px; bottom: 2px; left: 3px; }
+    .qr-decor--footprints { width: 17px; height: 12px; bottom: 2px; right: 3px; }
+    .qr-actions { gap: 8px; }
+    .btn-ghost { font-size: 0.7rem; padding: 9px 12px; }
+
+    .btn { padding: 13px 14px; font-size: 0.86rem; }
+    .footer { font-size: 0.66rem; }
 }
 
-/* 📑 Para Tablets */
 @media (min-width: 481px) and (max-width: 768px) {
     .card {
-        max-width: 380px;
-        padding: 35px 25px;
+        max-width: 430px;
+        padding: 32px 24px 24px;
     }
 }
 
-
-
-.footer{
-    margin-top: 25px;
-    padding-top: 15px;
-    border-top: 1px solid rgba(255,255,255,0.08);
-    text-align: center;
-    font-size: 0.9rem;
-    color: rgba(255,255,255,0.65);
-}
-
-/* Ajustes para celular */
-@media (max-width: 480px){
-    .footer{
-        font-size: 0.75rem;
-    }
-}
-
+/* Tilt 3D solo en escritorio (creado por script.js) */
 .card-tilt-wrapper {
-    perspective: 800px;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 460px;
+    margin: auto 0;
+    display: flex;
+    justify-content: center;
     transform-style: preserve-3d;
-    transition: transform 0.15s ease-out;
-}
-
-/* Lluvia de cruces */
-#cross-rain {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-    z-index: 9999;
-}
-
-.cross {
-    position: absolute;
-    top: -50px;
-    color: rgba(255,255,255,0.8);
-    font-size: 20px;
-    animation: fall linear forwards;
+    transition: transform 0.18s ease-out;
     will-change: transform;
 }
 
-@keyframes fall {
-    from {
-        transform: translateY(-50px);
-        opacity: 1;
-    }
-    to {
-        transform: translateY(110vh);
-        opacity: 0;
-    }
+.card-tilt-wrapper .card {
+    margin: 0 auto;
 }
 
-.star {
-    position: absolute;
-    top: -20px;
-    opacity: 0;
-    animation: fallStar linear forwards;
-    will-change: transform;
-}
+/* ♿ Respeto por preferencias de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 
-@keyframes fallStar {
-    0% {
-        transform: translateY(-20px) scale(0.3);
-        opacity: 0;
-    }
-    10% {
+    .card {
         opacity: 1;
-    }
-    50% {
-        opacity: 0.2;
-    }
-    70% {
-        opacity: 1;
-    }
-    100% {
-        transform: translateY(110vh) scale(0.8);
-        opacity: 0;
+        transform: none;
     }
 }
-

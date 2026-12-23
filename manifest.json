@@ -1,0 +1,20 @@
+{
+  "name": "Jóvenes de Emaús — SOMOS EMAÚS",
+  "short_name": "Jóvenes de Emaús",
+  "description": "Grupo Juvenil Jóvenes de Emaús de la Parroquia de Nuestra Señora de Guadalupe. Nuestro corazón arde. Fe, Amistad y Camino.",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#171310",
+  "theme_color": "#E8D7BE",
+  "icons": [
+    {
+      "src": "assets/logo-emaus.jpeg",
+      "sizes": "926x929",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

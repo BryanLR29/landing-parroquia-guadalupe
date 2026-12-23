@@ -43,8 +43,9 @@ window.EMAUS_CONFIG = {
     social: {
         facebook: 'https://www.facebook.com/PastoralJuvenilNraSraGuadalupe',
         facebookLabel: 'Facebook Oficial',
-        instagram: 'https://www.instagram.com/parroquialntrasradeguadalupe?igsh=MWpicmppNW10MGgwMw==',
-        instagramLabel: 'Instagram Oficial',
+        instagram: 'https://www.instagram.com/gj_jovenes_de_emaus/',
+        instagramLabel: '@gj_jovenes_de_emaus',
+        instagramHandle: '@gj_jovenes_de_emaus',
     },
 
     emaus: {

@@ -51,6 +51,15 @@
         if (config.social) {
             setLink('facebook-link', 'facebook-label', config.social.facebook, config.social.facebookLabel);
             setLink('instagram-link', 'instagram-label', config.social.instagram, config.social.instagramLabel);
+
+            const instagramLink = $('instagram-link');
+            if (instagramLink && config.social.instagramHandle) {
+                instagramLink.title = config.social.instagramHandle;
+                instagramLink.setAttribute(
+                    'aria-label',
+                    `Instagram de Jóvenes de Emaús (${config.social.instagramHandle})`
+                );
+            }
         }
     }
 
